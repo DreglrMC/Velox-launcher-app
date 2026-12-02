@@ -1,1 +1,141 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velox Launcher - Tambah Akun +</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #181818;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Header Atas */
+    .header {
+      background-color: #242424;
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #2dd4bf;
+    }
+
+    .header-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: #f1f5f9;
+    }
+
+    .home-btn {
+      background: none;
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      transition: opacity 0.2s;
+    }
+
+    .home-btn:hover {
+      opacity: 0.75;
+    }
+
+    /* Area Konten Utama */
+    .main-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    .card-box {
+      background-color: #262626;
+      width: 100%;
+      max-width: 780px;
+      padding: 36px 40px;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Tombol Hijau Default */
+    .account-btn {
+      background-color: #46a049;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 18px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+    }
+
+    .account-btn:hover {
+      background-color: #3d8b40;
+    }
+
+    .account-btn:active {
+      transform: scale(0.99);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-title">Tambah Akun +</div>
+    <button class="home-btn" onclick="window.location.href='#'" title="Kembali ke Beranda">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter">
+        <path d="M3 10.5L12 3l9 7.5"></path>
+        <path d="M5 9.5V20h5v-6h4v6h5V9.5"></path>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Kotak Pilihan Akun -->
+  <main class="main-container">
+    <div class="card-box">
+      <button class="account-btn" onclick="pilihAkun('Microsoft Account')">MICROSOFT ACCOUNT</button>
+      <button class="account-btn" onclick="pilihAkun('Ely.by Account')">ELY.BY ACCOUNT</button>
+      <button class="account-btn" onclick="pilihAkun('Local Account')">LOCAL ACCOUNT</button>
+    </div>
+  </main>
+
+  <script>
+    function pilihAkun(jenis) {
+      if (jenis === 'Local Account') {
+        const username = prompt("Masukkan Username Offline / Local:");
+        if (username) {
+          alert("Berhasil masuk sebagai: " + username + " (Local Account)");
+        }
+      } else {
+        alert("Mengarahkan ke halaman login " + jenis + "...");
+      }
+    }
+  </script>
+
+</body>
+</html>
